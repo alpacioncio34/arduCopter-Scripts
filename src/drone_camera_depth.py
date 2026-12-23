@@ -7,12 +7,17 @@ Usage (with the simulation running):
 """
 import argparse
 import subprocess
+import sys
 import threading
 import time
+from pathlib import Path
 
 import cv2
 import numpy as np
 import torch
+
+# Depth-Anything-V2 is a cloned repo, not an installed package
+sys.path.insert(0, str(Path.home() / "UNI" / "Depth-Anything-V2"))
 
 from depth_anything_v2.dpt import DepthAnythingV2
 from gz.msgs10.image_pb2 import Image
