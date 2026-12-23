@@ -88,13 +88,14 @@ def main():
     try:
         while True:
             ret, frame = cam.read()
-            if not ret:
-                break
+            if not ret:  # no frame has arrived yet
+                time.sleep(0.01)
+                continue
 
             # Optional: shrink video for real time performance
             frame_small = cv2.resize(frame,(640,480))
 
-            depth = model.infer_image(frame,input_size=input_size)
+            depth = model.infer_image(frame_small,input_size=input_size)
 
             # Normalize values to 0-255 and apply a colormap for live viewing
             denom = depth.max() - depth.min()
@@ -111,7 +112,6 @@ def main():
                 break
             
     finally:
-        cam.release()
         cv2.destroyAllWindows()
 
 
