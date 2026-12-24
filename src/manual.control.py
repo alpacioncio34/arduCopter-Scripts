@@ -1,6 +1,6 @@
 import threading
 import tkinter as tk
-from drone_actions import set_speed_local, connect_to_drone, wait_for_heartbeat, takeoff_wrapper
+from drone_actions import set_speed_local, connect_to_drone, wait_for_heartbeat, takeoff_wrapper, change_mode
 
 # Keyboard auto-repeat sends fake release/press pairs while a key is held down.
 # A release is only considered real if no new press arrives within this time.
@@ -25,7 +25,8 @@ class ManualControl:
             "yaw_right": ("↻\nYaw right (E)", "e",    0, 2, self.yaw_right_press, self.yaw_right_release),
             "up":        ("⤒\nUp (↑)",        "up",   0, 4, self.up_press,        self.up_release),
             "down":      ("⤓\nDown (↓)",      "down", 2, 4, self.down_press,      self.down_release),
-	        "takeoff":  (" Takeoff", "x", 2,5, self.takeoff, None)
+	        "takeoff":  (" Takeoff", "x", 2,5, self.takeoff, None),
+            "land":     (" Land" , "z", 4,5, self.land,None)
         }
         self.key_to_action = {entry[1]: action for action, entry in self.actions.items()}
 
@@ -127,6 +128,9 @@ class ManualControl:
         # TODO: Start moving forward
         #print("forward pressed")
 	    set_speed_local(master,5,0,0,0)
+
+    def land(self):
+        change_mode(master,'RTL')
 
     def forward_release(self):
         # TODO: Stop moving forward
